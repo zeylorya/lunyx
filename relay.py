@@ -14,6 +14,7 @@ Environment variables (all optional):
     RATE_PER_MIN   AI requests allowed per visitor per minute, default 40
 Stop it with Ctrl+C.
 """
+import gzip
 import json
 import os
 import re
@@ -59,6 +60,9 @@ def too_many(ip):
     return False
 
 
+PAGE_CACHE = {}
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "LunyxRelay"
 
@@ -93,6 +97,42 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _page(self):
+        """Serve the page compressed and cached, since it is one big file."""
+        for p in PAGES:
+            try:
+                st = os.stat(p)
+            except OSError:
+                continue
+            key = (p, st.st_mtime_ns, st.st_size)
+            hit = PAGE_CACHE.get("v")
+            if not hit or hit[0] != key:
+                with open(p, "rb") as f:
+                    raw = f.read()
+                hit = (key, raw, gzip.compress(raw, 9), '"%x-%x"' % (st.st_mtime_ns, st.st_size))
+                PAGE_CACHE["v"] = hit
+            _, raw, gz, etag = hit
+            if self.headers.get("If-None-Match") == etag:
+                self.send_response(304)
+                self.send_header("ETag", etag)
+                self.end_headers()
+                return
+            use_gz = "gzip" in (self.headers.get("Accept-Encoding") or "")
+            body = gz if use_gz else raw
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("ETag", etag)
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Vary", "Accept-Encoding")
+            if use_gz:
+                self.send_header("Content-Encoding", "gzip")
+            self._cors()
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        return self._send(404, b"index.html or lunyx.html must be in the same folder as relay.py")
+
     def do_OPTIONS(self):
         if not self._origin_ok():
             return self._send(403, b"origin not allowed")
@@ -109,13 +149,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/healthz":
             return self._send(200, b"ok")
         if path in ("/", "/index.html", "/lunyx.html"):
-            for p in PAGES:
-                try:
-                    with open(p, "rb") as f:
-                        return self._send(200, f.read(), "text/html; charset=utf-8")
-                except OSError:
-                    continue
-            return self._send(404, b"index.html or lunyx.html must be in the same folder as relay.py")
+            return self._page()
         l = LRC.match(path)
         if l:
             if not self._origin_ok():

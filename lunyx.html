@@ -1,9 +1,9 @@
 <title>Lunyx</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Lunyx is a dark glass and neon start page with a hand-drawn gentoo penguin mascot whose hat changes every month. A settings window has previewing dropdowns for the theme, background effect, font and tab cloak, plus color presets and a custom primary and secondary color picker. Effects include glowing lava blobs, smoke fluid, stars, falling petals, snow and ocean.">
+<meta name="claude:search" content="Lunyx is a dark glass and neon start page with a hand-drawn gentoo penguin mascot whose outfit and colors follow a distro theme such as Gentoo, Arch, Debian or Nix. A settings window has previewing dropdowns for the theme, background effect, font and tab cloak, plus color presets and a custom primary and secondary color picker. Effects include glowing lava blobs, smoke fluid, stars, falling petals, snow and ocean.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Caveat:wght@500..700&family=Dancing+Script:wght@500..700&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout concept: one centered stage (mascot, wordmark, search, icon row) over a live effect layer.
    Everything configurable lives in one glass settings window whose cards echo the old month gallery. */
@@ -872,7 +872,7 @@ body.ai-open .shell{opacity:0;pointer-events:none}
             <div class="big mascot" id="lookMascot"></div>
             <div class="grow">
               <div id="ddTheme"></div>
-              <p class="hint">The mascot always follows the theme. Auto uses the month on your device.</p>
+              <p class="hint">The mascot always follows the theme, so picking a distro changes the penguin and the colors.</p>
             </div>
           </div>
           <div style="margin-top:14px"><button class="switch" id="wobSw" role="switch" aria-checked="true"><span><b>Hand-drawn wobble</b><small>Linework shimmers like a pencil test. Off gives clean lines.</small></span><span class="knob"></span></button></div>
@@ -958,7 +958,7 @@ body.ai-open .shell{opacity:0;pointer-events:none}
         <h2 class="pane-h">About</h2>
         <div class="card">
           <h3>Lunyx</h3>
-          <p class="ab">A start page for games, apps and AI, with a penguin that changes with the month. This is a front-end preview, so some sections are still on the way.</p>
+          <p class="ab">A start page for games, apps and AI, with a penguin that follows the distro theme you pick. This is a front-end preview, so some sections are still on the way.</p>
           <p class="hint">Your settings are saved in this browser, on this device.</p>
         </div>
         <div class="card">
@@ -1186,61 +1186,47 @@ const HEAD=`<g transform="translate(100 120) scale(1.1) translate(-100 -120)"><p
 <path d="M100 121L100 156" fill="none" stroke="#7a2f10" stroke-width="3.4"/>
 <path d="M90 131L93 133M110 131L107 133" fill="none" stroke="#7a2f10" stroke-width="2" opacity=".7"/></g>`;
 
+const flake=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${c}" stroke-width="4">${[0,60,120,180,240,300].map(a=>`<path transform="rotate(${a})" d="M0 0L0 -22M0 -13L-6 -19M0 -13L6 -19"/>`).join('')}</g>`;
+const fedora=(f,d,band)=>`<g transform="rotate(-5 100 64)"><ellipse cx="100" cy="64" rx="64" ry="12" fill="${d}"/><path d="M68 64C68 40 80 10 100 10C120 10 132 40 132 64Z" fill="${f}"/><path d="M91 12C95 25 105 25 109 12" fill="none" stroke-width="2.4"/><path d="M69 51L131 51L132 64L68 64Z" fill="${band}"/></g>`;
 const THEMES={
-  classic:{name:'Classic',label:'Everyday penguin',pn:'Moonlit',a1:'#8ea2ff',a2:'#62e6d3'},
-  jan:{name:'January',label:'New Year party hat',pn:'Confetti',a1:'#ffc94d',a2:'#8a6bff',
-    front:`<g transform="rotate(-8 100 66)"><path d="M68 68L100 -6L132 68Z" fill="#ffc94d"/><path d="M83 42L117 42M77 56L123 56" fill="none" stroke="#8a6bff" stroke-width="6"/><circle cx="100" cy="-8" r="9" fill="#8a6bff"/></g>
-      ${bit(20,34,9,4,30,'#ff5c9a')}${dot(178,26,3.6,'#62e6d3')}${bit(172,72,9,4,-25,'#ffc94d')}${dot(12,78,3,'#8a6bff')}${bit(184,112,9,4,40,'#ff5c9a')}${dot(190,152,3,'#62e6d3')}${bit(6,142,9,4,-35,'#ffc94d')}${dot(34,12,3,'#ff5c9a')}`},
-  feb:{name:'February',label:'Valentine hearts',pn:'Sweetheart',a1:'#ff5c9a',a2:'#c06bff',
-    front:`<ellipse cx="46" cy="136" rx="12" ry="7" fill="#ff7aa8" opacity=".55" stroke="none"/><ellipse cx="154" cy="136" rx="12" ry="7" fill="#ff7aa8" opacity=".55" stroke="none"/>
-      ${heart(100,30,1.25,'#ff5c9a')}${heart(40,22,.6,'#ff8fb8',-18)}${heart(164,34,.7,'#c06bff',16)}${heart(182,96,.45,'#ff5c9a',10)}${heart(16,92,.45,'#ff8fb8',-10)}`},
-  mar:{name:'March',label:'St. Patrick’s hat',pn:'Clover',a1:'#3ddc84',a2:'#ffd23f',
-    front:`<g transform="rotate(-6 100 64)"><ellipse cx="100" cy="64" rx="52" ry="10" fill="#1f9d55"/><path d="M68 64L72 18C86 10 114 10 128 18L132 64Z" fill="#27b765"/><path d="M70 50L130 50L131 63L69 63Z" fill="#0f5c32"/><rect x="91" y="48" width="18" height="17" rx="2" fill="none" stroke="#ffd23f" stroke-width="4"/></g>
-      <g transform="translate(168 30)" fill="#2fd37a"><circle cx="-5" cy="-4" r="5.5"/><circle cx="5" cy="-4" r="5.5"/><circle cx="0" cy="4" r="5.5"/><path d="M0 6L3 19" fill="none" stroke-width="3"/></g>
-      ${dot(28,40,3,'#ffd23f')}${dot(184,150,3,'#3ddc84')}`},
-  apr:{name:'April',label:'Easter bunny ears',pn:'Pastel Egg',a1:'#c9a7ff',a2:'#ffb3e1',
-    back:`<g transform="rotate(-12 84 40)"><ellipse cx="84" cy="2" rx="14" ry="40" fill="#f2f2f6"/><ellipse cx="84" cy="6" rx="7" ry="29" fill="#ffb3d1" stroke="none"/></g>
-      <g transform="rotate(12 116 40)"><ellipse cx="116" cy="2" rx="14" ry="40" fill="#f2f2f6"/><ellipse cx="116" cy="6" rx="7" ry="29" fill="#ffb3d1" stroke="none"/></g>`,
-    front:`<ellipse cx="46" cy="136" rx="11" ry="6" fill="#ffb3e1" opacity=".5" stroke="none"/><ellipse cx="154" cy="136" rx="11" ry="6" fill="#ffb3e1" opacity=".5" stroke="none"/>
-      <g transform="translate(172 172) rotate(12)"><path d="M0 -24C15 -24 21 -2 21 8C21 21 11 27 0 27C-11 27 -21 21 -21 8C-21 -2 -15 -24 0 -24Z" fill="#c9a7ff"/><path d="M-20 4L20 4M-19 15Q0 8 19 15" fill="none" stroke="#ffe08a" stroke-width="4"/></g>
-      ${dot(22,166,3.5,'#ffb3e1')}${dot(190,70,3,'#c9a7ff')}${dot(10,60,3,'#7ff0c8')}`},
-  may:{name:'May',label:'Cinco de Mayo sombrero',pn:'Fiesta',a1:'#ff6a3d',a2:'#29d68a',
-    front:`<g transform="rotate(-5 100 62)"><ellipse cx="100" cy="62" rx="88" ry="15" fill="#e8c36a"/><ellipse cx="100" cy="62" rx="62" ry="10" fill="none" stroke="#b8862b" stroke-width="2" opacity=".8"/><path d="M70 62C72 30 82 6 100 6C118 6 128 30 130 62Z" fill="#f0cf7a"/><path d="M71 49L129 49L130 61L70 61Z" fill="#d8372f"/>${[80,90,100,110,120].map(x=>dot(x,55,2.5,'#fff')).join('')}<path d="M71 46L129 46" fill="none" stroke="#29d68a" stroke-width="3"/></g>
-      ${dot(26,170,3.5,'#29d68a')}${dot(184,166,3.5,'#ff6a3d')}`},
-  jun:{name:'June',label:'Summer shades',pn:'Poolside',a1:'#38d9ff',a2:'#ffb347',
-    front:`<g><rect x="44" y="92" width="44" height="30" rx="13" fill="#161626" stroke="#ff4fd8" stroke-width="4"/><rect x="112" y="92" width="44" height="30" rx="13" fill="#161626" stroke="#38d9ff" stroke-width="4"/><path d="M88 102Q100 94 112 102" fill="none" stroke="#ff4fd8" stroke-width="4"/><path d="M44 100L26 94M156 100L174 94" fill="none" stroke-width="4"/><path d="M54 99L66 99M122 99L134 99" fill="none" stroke="#fff" stroke-width="3" opacity=".55"/></g>
-      <g transform="translate(176 14)"><circle r="14" fill="#ffb347"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0 -19L0 -26" transform="rotate(${a})" fill="none" stroke="#ffb347" stroke-width="3.5"/>`).join('')}</g>
-      ${dot(18,40,3,'#38d9ff')}`},
-  jul:{name:'July',label:'Uncle Sam hat',pn:'Liberty',a1:'#ff4b57',a2:'#4f7bff',
-    front:`<g transform="rotate(-5 100 62)"><ellipse cx="100" cy="62" rx="56" ry="10" fill="#e9e9f2"/><path d="M72 62L76 -6L124 -6L128 62Z" fill="#fdfdff"/><path d="M85 -6L83 62M100 -6L100 62M115 -6L117 62" fill="none" stroke="#ff4b57" stroke-width="9" stroke-linecap="butt"/><ellipse cx="100" cy="-6" rx="24" ry="6" fill="#2d4ea8"/><path d="M72.5 46L127.5 46L128 62L72 62Z" fill="#2d4ea8"/><path d="${star(86,54,4.6)}${star(100,54,4.6)}${star(114,54,4.6)}" fill="#fff" stroke="none"/></g>
-      <path d="M82 160C86 180 94 192 100 202C106 192 114 180 118 160Z" fill="#f6f6fa"/>
-      ${dot(180,40,3,'#ff4b57')}${dot(18,50,3,'#4f7bff')}`},
-  aug:{name:'August',label:'Back to school',pn:'Pencil Case',a1:'#ffd23f',a2:'#4fc3ff',
-    front:`<g><circle cx="72" cy="108" r="19" fill="rgba(255,255,255,.14)" stroke="#ffd23f" stroke-width="4"/><circle cx="128" cy="108" r="19" fill="rgba(255,255,255,.14)" stroke="#ffd23f" stroke-width="4"/><path d="M91 104Q100 98 109 104" fill="none" stroke="#ffd23f" stroke-width="4"/><path d="M53 104L34 98M147 104L166 98" fill="none" stroke="#ffd23f" stroke-width="4"/></g>
-      <g transform="rotate(32 168 46)"><rect x="162" y="-8" width="12" height="62" rx="2" fill="#ffd23f"/><path d="M162 54L168 70L174 54Z" fill="#f2d5a8"/><path d="M165 66L168 70L171 66Z" fill="#101018" stroke="none"/><rect x="162" y="-14" width="12" height="9" rx="2" fill="#ff7aa8"/><path d="M168 -6L168 52" fill="none" stroke="#e0a800" stroke-width="2"/></g>
-      <path d="${star(30,164,11)}" fill="#4fc3ff"/>`},
-  sep:{name:'September',label:'Fall leaf crown',pn:'Autumn Crown',a1:'#ff8a3d',a2:'#ffc247',
-    front:`${leaf(62,56,-68,'#ffc247',.9)}${leaf(138,56,68,'#e8532b',.9)}${leaf(78,46,-34,'#ff8a3d',1)}${leaf(122,46,34,'#ffc247',1)}${leaf(100,42,0,'#e8532b',1.05)}
-      ${leaf(176,160,35,'#ff8a3d',.8)}${leaf(18,150,-30,'#ffc247',.6)}`},
-  oct:{name:'October',label:'Halloween witch hat',pn:'Witching Hour',a1:'#a15cff',a2:'#ff8a1f',
-    front:`<g transform="rotate(-4 100 64)"><ellipse cx="100" cy="64" rx="68" ry="12" fill="#4b2a8a"/><path d="M64 64C74 46 84 30 92 6C96 -8 106 -20 128 -28C112 -12 114 2 118 16C124 36 130 50 136 64Z" fill="#6a3fc4"/><path d="M69 54L132 54L136 66L64 66Z" fill="#ff8a1f"/><rect x="92" y="52" width="16" height="15" rx="2" fill="none" stroke="#ffd23f" stroke-width="4"/></g>
-      <g transform="translate(172 24) scale(.9)"><path d="M0 0C-6 -8 -16 -8 -21 -2C-14 -2 -12 2 -10 7C-6 2 -2 4 0 9C2 4 6 2 10 7C12 2 14 -2 21 -2C16 -8 6 -8 0 0Z" fill="#2a1a4a"/>${dot(-2.5,-1,1.1,'#ffd23f')}${dot(2.5,-1,1.1,'#ffd23f')}</g>
-      ${dot(20,40,3,'#ff8a1f')}${dot(184,150,3,'#a15cff')}`},
-  nov:{name:'November',label:'Thanksgiving pilgrim hat',pn:'Harvest',a1:'#e9a23b',a2:'#d4553a',
-    front:`<g transform="rotate(-4 100 62)"><ellipse cx="100" cy="62" rx="54" ry="10" fill="#3f3846"/><path d="M70 62L76 0L124 0L130 62Z" fill="#524a5b"/><ellipse cx="100" cy="0" rx="24" ry="5" fill="#3f3846"/><path d="M71 48L129 48L130 62L70 62Z" fill="#1c1920"/><rect x="90" y="45" width="20" height="19" rx="2" fill="none" stroke="#ffc94d" stroke-width="4"/></g>
-      <g transform="translate(168 172)"><ellipse rx="23" ry="18" fill="#ff8a1f"/><path d="M-8 -17C-15 -3 -15 3 -8 17M8 -17C15 -3 15 3 8 17M0 -18L0 18" fill="none" stroke="#c2570f" stroke-width="2"/><path d="M0 -17L3 -27" fill="none" stroke="#3a8f3f" stroke-width="5"/></g>
-      ${leaf(24,170,-20,'#d4553a',.6)}`},
-  dec:{name:'December',label:'Santa hat',pn:'Candy Cane',a1:'#ff5566',a2:'#6df0b0',
-    front:`<path d="M54 72C58 36 86 8 118 8C140 8 154 22 160 46L150 72Z" fill="#e8283c"/><circle cx="163" cy="52" r="12" fill="#f6f6fa"/><rect x="44" y="62" width="112" height="22" rx="11" fill="#f6f6fa"/>
-      ${dot(24,40,2.6,'#fff')}${dot(180,24,2.6,'#fff')}${dot(12,100,2.2,'#fff')}${dot(188,120,2.6,'#fff')}${dot(30,172,2.4,'#fff')}${dot(176,178,2.2,'#fff')}${dot(14,14,2.2,'#fff')}`}
+  gentoo:{name:'Gentoo',tag:'GEN',label:'Gentoo gem sparkle',pn:'Gem',a1:'#8f7bd6',a2:'#cbbdff',
+    front:`<path d="M30 34L42 22L54 34L42 54Z" fill="#8f7bd6"/><path d="M30 34L54 34M42 22L42 54" fill="none" stroke-width="2" opacity=".6"/>${dot(60,14,3.2,'#cbbdff')}<path d="${star(166,36,10)}" fill="#e8e0ff"/>${dot(184,66,2.6,'#8f7bd6')}`},
+  debian:{name:'Debian',tag:'DEB',label:'Red scarf',pn:'Swirl',a1:'#e0245e',a2:'#ff7a9c',
+    front:`<path d="M42 152C70 176 130 176 158 152L164 168C132 194 68 194 36 168Z" fill="#e0245e"/><path d="M60 176L52 206L70 200L78 180Z" fill="#b01046"/><path d="M52 160C80 178 120 178 148 160" fill="none" stroke="#ff9ab4" stroke-width="2" opacity=".7"/>`},
+  arch:{name:'Arch',tag:'ARC',label:'Blue beanie',pn:'Blue Peak',a1:'#1793d1',a2:'#7fd6ff',tall:1,
+    front:`<path d="M36 86C32 40 68 18 100 18C132 18 168 40 164 86C140 74 60 74 36 86Z" fill="#1793d1"/><path d="M34 84C60 70 140 70 166 84L164 100C140 88 60 88 36 100Z" fill="#0f6fa0"/><circle cx="100" cy="14" r="11" fill="#e8f6ff"/>${dot(176,34,3,'#7fd6ff')}${dot(22,52,3,'#1793d1')}`},
+  sourcemage:{name:'Source Mage',tag:'SRC',label:'Sorcery hat',pn:'Sorcery',a1:'#7b6cff',a2:'#3ec6e0',tall:1,
+    front:`<g transform="rotate(-4 100 64)"><ellipse cx="100" cy="64" rx="68" ry="12" fill="#3a2f8f"/><path d="M64 64C76 40 88 14 100 -16C112 14 124 40 136 64Z" fill="#6f5bd6"/><path d="M68 53L132 53L135 65L65 65Z" fill="#3ec6e0"/><path d="${star(94,34,6)}" fill="#fff" stroke="none"/><path d="${star(108,14,4.4)}" fill="#fff" stroke="none"/></g>${dot(20,40,3,'#3ec6e0')}${dot(182,56,3,'#7b6cff')}<path d="${star(176,22,7)}" fill="#3ec6e0"/>`},
+  exherbo:{name:'Exherbo',tag:'EXH',label:'Herb sprig',pn:'Herb',a1:'#44c97a',a2:'#d7e86a',tall:1,
+    front:`<path d="M100 60L100 30" fill="none" stroke="#2fa760" stroke-width="4"/>${leaf(100,34,0,'#d7e86a',1.05)}${leaf(100,52,-52,'#44c97a',.9)}${leaf(100,52,52,'#2fa760',.9)}${dot(24,48,3,'#d7e86a')}${dot(178,50,3,'#44c97a')}`},
+  cachyos:{name:'CachyOS',tag:'CCH',label:'Racing goggles',pn:'Turbo',a1:'#00d1b2',a2:'#4df0ff',tall:1,
+    front:`<path d="M30 78C60 62 140 62 170 78" fill="none" stroke="#0b3b3a" stroke-width="8"/><circle cx="76" cy="70" r="16" fill="#4df0ff" fill-opacity=".8" stroke="#00d1b2" stroke-width="4"/><circle cx="124" cy="70" r="16" fill="#4df0ff" fill-opacity=".8" stroke="#00d1b2" stroke-width="4"/><path d="M68 66L78 60" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M178 22L162 50H175L166 76L190 42H176Z" fill="#ffe14d"/>`},
+  opensuse:{name:'openSUSE',tag:'SUS',label:'Green bucket hat',pn:'Geeko Green',a1:'#73ba25',a2:'#2fd0b5',tall:1,
+    front:`<g transform="rotate(-5 100 66)"><ellipse cx="100" cy="66" rx="62" ry="12" fill="#5f9c1c"/><path d="M62 66C62 36 78 16 100 16C122 16 138 36 138 66Z" fill="#73ba25"/><path d="M63 53L137 53L138 66L62 66Z" fill="#2c7a3a"/></g>${dot(26,34,3,'#2fd0b5')}${dot(180,44,3,'#73ba25')}`},
+  garuda:{name:'Garuda',tag:'GAR',label:'Eagle wings and crest',pn:'Eagle',a1:'#a855f7',a2:'#ff4d6d',tall:1,
+    back:`<g><path d="M34 112C0 104 -12 66 -4 28C18 46 32 64 46 84Z" fill="#a855f7"/><path d="M30 128C-6 132 -20 106 -18 76C6 86 24 102 42 116Z" fill="#8d3fe0"/><path d="M166 112C200 104 212 66 204 28C182 46 168 64 154 84Z" fill="#a855f7"/><path d="M170 128C206 132 220 106 218 76C194 86 176 102 158 116Z" fill="#8d3fe0"/></g>`,
+    front:`<path d="M100 58C88 32 92 8 100 -8C108 8 112 32 100 58Z" fill="#ff4d6d"/><path d="M82 62C66 42 66 22 74 8C86 22 92 42 92 62Z" fill="#a855f7"/><path d="M118 62C134 42 134 22 126 8C114 22 108 42 108 62Z" fill="#a855f7"/>`},
+  blackarch:{name:'BlackArch',tag:'BLK',label:'Hacker hood',pn:'Blackout',a1:'#e5173b',a2:'#ff6a3d',tall:1,
+    back:`<path d="M14 134C0 70 40 20 100 18C160 20 200 70 186 134C178 156 152 156 150 152L50 152C48 156 22 156 14 134Z" fill="#14141c"/><path d="M30 126C24 78 54 38 100 36C146 36 176 78 170 126" fill="none" stroke="#e5173b" stroke-width="3"/>`,
+    front:`<ellipse cx="70" cy="108" rx="16" ry="13" fill="#ff2a3d" opacity=".28" stroke="none"/><ellipse cx="130" cy="108" rx="16" ry="13" fill="#ff2a3d" opacity=".28" stroke="none"/>`},
+  fedora:{name:'Fedora',tag:'FED',label:'Blue fedora',pn:'Infinity',a1:'#4f8de0',a2:'#6fd0ff',tall:1,
+    front:fedora('#3c6eb4','#2f5fae','#12233d')+`${dot(24,40,3,'#6fd0ff')}${dot(182,46,3,'#4f8de0')}`},
+  redhat:{name:'Red Hat',tag:'RHT',label:'Red fedora and shades',pn:'Shadow',a1:'#ff2d2d',a2:'#ff8a5c',tall:1,
+    front:fedora('#ee0000','#b30000','#0d0d12')+`<g><rect x="42" y="94" width="46" height="26" rx="11" fill="#0d0d12" stroke="#ff3b3b" stroke-width="3"/><rect x="112" y="94" width="46" height="26" rx="11" fill="#0d0d12" stroke="#ff3b3b" stroke-width="3"/><path d="M88 103Q100 96 112 103" fill="none" stroke="#ff3b3b" stroke-width="3"/><path d="M52 101L64 101M122 101L134 101" fill="none" stroke="#fff" stroke-width="3" opacity=".4"/></g>`},
+  alpine:{name:'Alpine',tag:'ALP',label:'Mountain hat with feather',pn:'Summit',a1:'#2f9fd6',a2:'#9be7ff',tall:1,
+    front:`<g transform="rotate(-8 100 66)"><ellipse cx="100" cy="66" rx="54" ry="10" fill="#2e6b4a"/><path d="M70 66C70 42 82 20 100 18C118 20 130 42 130 66Z" fill="#3f8a5f"/><path d="M71 57L129 57L130 66L70 66Z" fill="#17402b"/></g><path d="M126 54C146 28 158 10 176 4C170 22 156 42 130 62Z" fill="#e8f4ff"/><path d="M130 58C148 34 164 16 176 4" fill="none" stroke="#2f9fd6" stroke-width="2"/>${dot(26,44,2.8,'#fff')}${dot(184,100,2.6,'#9be7ff')}`},
+  void:{name:'Void',tag:'VOI',label:'Dark halo',pn:'Abyss',a1:'#4fbf8a',a2:'#b6f5d0',tall:1,
+    back:`<ellipse cx="100" cy="34" rx="44" ry="12" fill="#07120d"/>`,
+    front:`<ellipse cx="100" cy="34" rx="44" ry="12" fill="none" stroke="#4fbf8a" stroke-width="6"/><ellipse cx="100" cy="34" rx="44" ry="12" fill="none" stroke="#b6f5d0" stroke-width="2" opacity=".7"/>${dot(150,18,2.8,'#b6f5d0')}${dot(52,14,2.4,'#4fbf8a')}`},
+  nix:{name:'Nix',tag:'NIX',label:'Frost flake',pn:'Flake',a1:'#6b8fe0',a2:'#7ebae4',tall:1,
+    front:flake(100,30,1.1,'#7ebae4')+flake(160,52,.5,'#6b8fe0')+flake(40,56,.45,'#a9d4f0')+`${dot(178,100,2.6,'#fff')}${dot(22,92,2.6,'#fff')}`}
 };
-const MONTHS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
-const THEME_KEYS=['classic',...MONTHS];
+const THEME_KEYS=['gentoo','debian','arch','sourcemage','exherbo','cachyos','opensuse','garuda','blackarch','fedora','redhat','alpine','void','nix'];
 
-function mascotInner(key){const T=THEMES[key]||THEMES.classic;return(T.back||'')+HEAD+(T.front||'')}
+function mascotInner(key){const T=THEMES[key]||THEMES.gentoo;return(T.back||'')+HEAD+(T.front||'')}
 function mascot(key,filt){
-  const T=THEMES[key]||THEMES.classic,f=filt?` filter="url(#${filt})"`:'';
-  const vb=key==='classic'?'-20 -20 240 240':'-20 -50 240 260';
+  const T=THEMES[key]||THEMES.gentoo,f=filt?` filter="url(#${filt})"`:'';
+  const vb=T.tall?'-30 -50 260 270':'-20 -20 240 240';
   return `<svg viewBox="${vb}" role="img" aria-label="${esc(T.name)} penguin"><g${f} stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${mascotInner(key)}</g></svg>`;
 }
 function raccoonIcon(key){
@@ -1248,7 +1234,7 @@ function raccoonIcon(key){
 }
 
 /* ================= preferences ================= */
-const DEF={theme:'auto',color:'theme',c1:'#8ea2ff',c2:'#62e6d3',fx:'blobs',q:1,wob:true,font:'default',cloak:'none',cloakTitle:'',aiModel:'haiku'};
+const DEF={theme:'gentoo',color:'theme',c1:'#8f7bd6',c2:'#cbbdff',fx:'blobs',q:1,wob:true,font:'default',cloak:'none',cloakTitle:'',aiModel:'haiku'};
 const FXS=[
   ['blobs','Lava blobs','Glowing metaballs. One follows your cursor, and a click scatters the ones nearby.'],
   ['smoke','Smoke fluid','A real fluid simulation. Drag through it to stir, click for a burst.'],
@@ -1260,7 +1246,7 @@ const FXS=[
 let prefs={...DEF};
 try{const raw=localStorage.getItem('raccoon.prefs');if(raw)prefs={...DEF,...JSON.parse(raw)}}catch(e){}
 (function sanitize(){
-  if(prefs.theme!=='auto'&&!THEMES[prefs.theme])prefs.theme='auto';
+  if(!THEMES[prefs.theme])prefs.theme='gentoo';
   if(prefs.color!=='theme'&&prefs.color!=='custom'&&!THEMES[prefs.color])prefs.color='theme';
   if(!/^#[0-9a-f]{6}$/i.test(prefs.c1))prefs.c1=DEF.c1;
   if(!/^#[0-9a-f]{6}$/i.test(prefs.c2))prefs.c2=DEF.c2;
@@ -1271,8 +1257,7 @@ try{const raw=localStorage.getItem('raccoon.prefs');if(raw)prefs={...DEF,...JSON
 })();
 let saveT=0;
 const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('raccoon.prefs',JSON.stringify(prefs))}catch(e){}},120)};
-const todayKey=()=>MONTHS[new Date().getMonth()];
-const themeKey=()=>prefs.theme==='auto'?todayKey():prefs.theme;
+const themeKey=()=>THEMES[prefs.theme]?prefs.theme:'gentoo';
 function cc(){
   if(prefs.color==='custom')return{a1:prefs.c1,a2:prefs.c2};
   const T=prefs.color!=='theme'&&THEMES[prefs.color]?THEMES[prefs.color]:THEMES[themeKey()];
@@ -1291,9 +1276,12 @@ addEventListener('pointerdown',e=>{if(fxCur&&fxCur.click)fxCur.click(e.clientX/i
 const fxRoot=$('#fx');
 let fxCur=null,fxName=null,fxQ=null;
 const dprCap=()=>Math.min(window.devicePixelRatio||1,1.5);
+let adaptT=0;
 const api={
   pal(){const c=cc();return{a1:hex(c.a1),a2:hex(c.a2)}},
-  loop(fn){let id=0,alive=true,last=performance.now();const frame=t=>{if(!alive)return;id=requestAnimationFrame(frame);if(document.hidden){last=t;return}const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt,t/1000)};id=requestAnimationFrame(frame);return()=>{alive=false;cancelAnimationFrame(id)}}
+  loop(fn){let id=0,alive=true,last=performance.now(),acc=0,n=0,slow=0;const frame=t=>{if(!alive)return;id=requestAnimationFrame(frame);if(document.hidden){last=t;acc=0;n=0;return}const raw=(t-last)/1000,dt=Math.min(.05,raw);last=t;fn(dt,t/1000);
+    /* on a slow machine, step the effect quality down by itself (twice in a row below ~30fps) */
+    acc+=raw;if(++n>=90){const avg=acc/n;acc=0;n=0;slow=avg>.036?slow+1:0;if(slow>=2&&prefs.q>0&&t-adaptT>8000){adaptT=t;slow=0;setTimeout(()=>{prefs.q--;save();setFx(prefs.fx);try{syncUI();toast('Lowered background quality to keep things smooth.')}catch(e){}},0)}}};id=requestAnimationFrame(frame);return()=>{alive=false;cancelAnimationFrame(id)}}
 };
 const FX={};
 const mixc=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
@@ -1885,8 +1873,7 @@ const tileIc=c=>cloakUrl(c)?`<img class="logo-img" alt="" src="${cloakUrl(c)}">`
 
 const dd={};
 dd.theme=Dropdown($('#ddTheme'),{label:'Theme',grid:true,
-  options:()=>[{value:'auto',label:'Auto',sub:'Today: '+THEMES[todayKey()].name,prev:thumb(todayKey())},
-    ...THEME_KEYS.map(k=>({value:k,label:THEMES[k].name,sub:THEMES[k].label,prev:thumb(k)}))],
+  options:()=>THEME_KEYS.map(k=>({value:k,label:THEMES[k].name,sub:THEMES[k].label,prev:thumb(k)})),
   value:()=>prefs.theme,
   pick:v=>{prefs.theme=v;save();applyMascots();applyCloak();applyColors();syncUI()}});
 dd.fx=Dropdown($('#ddFx'),{label:'Background effect',
@@ -1911,7 +1898,7 @@ dd.cloak=Dropdown($('#ddCloak'),{label:'Tab cloak',search:true,
   pick:v=>{prefs.cloak=v;save();applyCloak();syncUI();if(v==='custom')setTimeout(()=>$('#customTitle').focus(),50)}});
 
 $('#swatches').innerHTML=`<button class="sw" data-c="theme" aria-pressed="false"><span class="sw-c" id="swAuto"></span><b>Follow mascot</b><small>AUTO</small></button>`+
-  THEME_KEYS.map(k=>`<button class="sw" data-c="${k}" aria-pressed="false"><span class="sw-c" style="background:linear-gradient(135deg,${THEMES[k].a1},${THEMES[k].a2})"></span><b>${esc(THEMES[k].pn)}</b><small>${k==='classic'?'BASE':THEMES[k].name.slice(0,3).toUpperCase()}</small></button>`).join('');
+  THEME_KEYS.map(k=>`<button class="sw" data-c="${k}" aria-pressed="false"><span class="sw-c" style="background:linear-gradient(135deg,${THEMES[k].a1},${THEMES[k].a2})"></span><b>${esc(THEMES[k].pn)}</b><small>${THEMES[k].tag}</small></button>`).join('');
 
 /* ================= apply ================= */
 let boil=0;
@@ -1935,8 +1922,12 @@ function applyColors(){
   r.setProperty('--on-a',L>.55?'#08080f':'#ffffff');
   $('#swAuto').style.background=`linear-gradient(135deg,${THEMES[themeKey()].a1},${THEMES[themeKey()].a2})`;
 }
+/* other fonts download only when chosen (all of them once Settings opens, so the picker can preview them) */
+const FONT_Q={silk:'Silkscreen:wght@400;700',jb:'JetBrains+Mono:wght@400;500;700',dance:'Dancing+Script:wght@500..700',caveat:'Caveat:wght@500..700'},fontOn={};
+function loadFont(k){const q=FONT_Q[k];if(!q||fontOn[k])return;fontOn[k]=1;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+q+'&display=swap';document.head.appendChild(l)}
+const loadAllFonts=()=>Object.keys(FONT_Q).forEach(loadFont);
 function applyFont(){
-  let k=prefs.font;if(k==='custom'&&!customFont){k='default'}
+  let k=prefs.font;if(k==='custom'&&!customFont){k='default'}loadFont(k);
   const F=fontDef(k),r=document.documentElement.style;
   r.setProperty('--f-d',F.d);r.setProperty('--f-b',F.b);r.setProperty('--f-m',F.m);r.setProperty('--fs',F.fs);r.setProperty('--h1s',F.h1s);r.setProperty('--h1ls',F.ls);
   dd.font.refresh();
@@ -2051,7 +2042,7 @@ $('.s-tabs').addEventListener('keydown',e=>{
 
 /* modal */
 const modal=$('#modal'),scrim=$('#scrim'),shell=$('#shell');let opener=null;
-function openM(from){opener=from||null;syncUI();modal.classList.add('open');scrim.classList.add('open');modal.setAttribute('aria-hidden','false');try{shell.inert=true;ai.inert=true;$('#dr').inert=true;$('#mu').inert=true}catch(e){}setTimeout(()=>$('.stab[aria-selected="true"]').focus(),60)}
+function openM(from){opener=from||null;loadAllFonts();syncUI();modal.classList.add('open');scrim.classList.add('open');modal.setAttribute('aria-hidden','false');try{shell.inert=true;ai.inert=true;$('#dr').inert=true;$('#mu').inert=true}catch(e){}setTimeout(()=>$('.stab[aria-selected="true"]').focus(),60)}
 function closeM(){closeDD(false);modal.classList.remove('open');scrim.classList.remove('open');modal.setAttribute('aria-hidden','true');try{ai.inert=false;$('#dr').inert=false;$('#mu').inert=false;shell.inert=ai.classList.contains('open')||$('#dr').classList.contains('open')||$('#mu').classList.contains('open')}catch(e){}if(opener)opener.focus()}
 $('#openSettings').addEventListener('click',e=>openM(e.currentTarget));
 $('#tileSettings').addEventListener('click',e=>openM(e.currentTarget));
@@ -2110,7 +2101,7 @@ const curModel=()=>MODELS.find(m=>m.id===prefs.aiModel)||MODELS[0];
 const ai=$('#ai'),aiThread=$('#aiThread'),aiScroll=$('#aiScroll'),aiIn=$('#aiIn'),aiSend=$('#aiSend');
 const CHATS_KEY='raccoon.chats',ACCT_KEY='raccoon.account';
 let account=null,chats=[],curId=null,busy=false,ctl=null,aiOpener=null;
-try{const a=JSON.parse(localStorage.getItem(ACCT_KEY)||'null');if(a&&typeof a.name==='string'&&a.name.trim()){const av=a.av&&['initial','mascot','photo'].includes(a.av.t)?{t:a.av.t,v:typeof a.av.v==='string'?a.av.v:undefined}:{t:'initial'};account={name:a.name.trim().slice(0,32),av}}}catch(e){}
+try{const a=JSON.parse(localStorage.getItem(ACCT_KEY)||'null');if(a&&typeof a.name==='string'&&a.name.trim()){const av=a.av&&['initial','mascot','photo'].includes(a.av.t)?{t:a.av.t,v:typeof a.av.v==='string'&&THEMES[a.av.v]?a.av.v:'gentoo'}:{t:'initial'};account={name:a.name.trim().slice(0,32),av}}}catch(e){}
 try{const c=JSON.parse(localStorage.getItem(CHATS_KEY)||'[]');if(Array.isArray(c))chats=c.filter(x=>x&&typeof x.id==='string'&&Array.isArray(x.msgs)).slice(0,40)}catch(e){}
 const saveChats=()=>{try{localStorage.setItem(CHATS_KEY,JSON.stringify(chats.slice(0,40).map(c=>({...c,msgs:c.msgs.map(x=>x.im&&x.im.length?{r:x.r,t:x.t,ni:x.im.length}:x)}))))}catch(e){}};
 const saveAcct=()=>{try{account?localStorage.setItem(ACCT_KEY,JSON.stringify(account)):localStorage.removeItem(ACCT_KEY)}catch(e){}};

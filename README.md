@@ -24,3 +24,15 @@ Put `lunyx.html` and `relay.py` in one folder, run `python relay.py`, open http:
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <style>:root{color-scheme:dark}html,body{margin:0;background:#07070d}[hidden]{display:none!important}img{max-width:100%}</style>
+
+
+## Files
+
+- `lunyx.html` is the readable source. Edit this one.
+- `index.html` is the same page minified. GitHub Pages and the relay serve this one.
+- To rebuild `index.html` after editing: `npm i html-minifier-terser` then `node tools/build.mjs lunyx.html index.html`.
+- `relay.py` serves the page gzip-compressed and cached, so it loads about three times smaller over the wire.
+
+## Themes
+
+Gentoo, Debian, Arch, Source Mage, Exherbo, CachyOS, openSUSE, Garuda, BlackArch, Fedora, Red Hat, Alpine, Void and Nix. Each changes the penguin's outfit and the page colors.
