@@ -383,15 +383,48 @@ h1{
 .mc [hidden]{display:none!important}
 .mc-bgc{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(var(--a1-rgb),.1),transparent 40%),rgba(7,7,13,.42)}
 .mc-bg{position:absolute;left:-24px;top:-24px;width:calc(100% + 48px);height:calc(100% + 48px);z-index:0;pointer-events:none;background:#0a0a12;filter:blur(9px)}
-.mc-bgc>:not(.mc-bg){position:relative;z-index:1}
+.mc-bgc>:not(.mc-bg):not(.mc-menu){position:relative;z-index:1}
+.mc-bgc>.mc-menu{position:absolute;z-index:5}
 .mc-float{background:linear-gradient(180deg,rgba(var(--a1-rgb),.1),transparent 40%),rgba(7,7,13,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .mc button,.mc select,.mc textarea{font:inherit;color:inherit}
 .mc button{cursor:pointer;background:none;border:0}
 .mc-h{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);flex:none;min-width:0}
 .mc-float .mc-h{cursor:grab}
 .mc-logo{width:26px;height:28px;flex:none}.mc-logo svg{display:block;width:100%;height:100%;overflow:visible}
-.mc-model{flex:1;min-width:0;height:32px;padding:0 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--line);outline:0;text-overflow:ellipsis}
-.mc-model option{background:#14141f;color:#fff}
+.mc-mb{flex:1;min-width:0;height:32px;padding:0 8px 0 6px;border-radius:10px;background:rgba(255,255,255,.06)!important;border:1px solid var(--line)!important;display:flex;align-items:center;gap:7px;text-align:left}
+.mc-mb:hover{border-color:rgba(var(--a1-rgb),.7)!important}
+.mc-ml{display:grid;place-items:center;width:22px;height:22px;flex:none}.mc-ml .m-ic{width:22px;height:22px;border-radius:7px}.mc-ml .m-ic.logo img{width:20px;height:20px;display:block}
+.mc-mn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem}
+.mc-mb .chv{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.mc-menu{position:absolute;z-index:5;top:50px;left:10px;right:10px;padding:6px;border-radius:14px;background:rgba(14,14,24,.97);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:2px;max-height:calc(100% - 64px);overflow:auto}
+.mc-menu[hidden]{display:none}
+.mc-cm{left:auto;width:min(240px,calc(100% - 20px))}
+.mc-mi{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border-radius:10px;text-align:left}
+.mc-mi:hover,.mc-mi.on{background:rgba(255,255,255,.08)}
+.mc-mic{display:grid;place-items:center;width:26px;height:26px;flex:none}.mc-mic .m-ic{width:26px;height:26px;border-radius:8px}.mc-mic .m-ic.logo img{width:22px;height:22px;display:block}
+.mc-mic>svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.mc-mt{display:flex;flex-direction:column;font-size:.9rem;line-height:1.25}.mc-mt small{color:var(--ink-3);font-size:.74rem}
+.mc-sl{padding:8px 8px 3px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.mc-seg{display:flex;gap:2px;margin:0 6px;padding:3px;border-radius:10px;background:rgba(255,255,255,.06)}
+.mc-seg button{flex:1;padding:5px 6px;border-radius:8px;font-size:.84rem}
+.mc-seg button.on{background:rgba(var(--a1-rgb),.3)}
+.mc-stx[hidden]{display:none}
+.mc-hint{margin:6px 8px 4px;font-size:.74rem;line-height:1.4;color:var(--ink-3)}
+/* stealth: plain, neutral, no branding */
+.mc.mc-st{--a1:#5f6368;--a1-rgb:95,99,104;--on-a:#fff;background:var(--st-bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0}
+.mc.st-l{--st-bg:#fff;--ink:#202124;--ink-2:#5f6368;--ink-3:#80868b;--line:#dadce0;--glass:#f1f3f4;color-scheme:light}
+.mc.st-d{--st-bg:#202124;--ink:#e8eaed;--ink-2:#bdc1c6;--ink-3:#9aa0a6;--line:#3c4043;--glass:#2d2e31;color-scheme:dark}
+.mc-st .mc-bg,.mc-st .mc-logo,.mc-st .mc-empty .big,.mc-st .ai-av,.mc-st .mc-ml,.mc-st .mc-mic .m-ic{display:none}
+.mc-st .mc-mic{display:none}.mc-st .mc-mt small{display:none}
+.mc-st .mc-ib,.mc-st .mc-mb,.mc-st .mc-comp,.mc-st .mc-seg{background:var(--glass)!important}
+.mc-st .mc-menu{background:var(--st-bg);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.mc-st .mc-mi:hover,.mc-st .mc-mi.on{background:var(--glass)}
+.mc-st .mc-seg button.on{background:var(--st-bg);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.mc-st .bub{background:var(--glass);border-color:var(--line);color:var(--ink)}
+.mc-st .msg.u .bub{background:var(--line)}
+.mc-st .mc-go{background:var(--a1)!important;color:#fff!important}
+.mc-st.st-l .mc-ib svg,.mc-st.st-l .mc-mb .chv{opacity:.75}
+.mc-st.mc-float{border-radius:12px}
 .mc-ib{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;border:1px solid var(--line)!important;background:rgba(255,255,255,.05)!important}
 .mc-ib:hover{border-color:rgba(var(--a1-rgb),.7)!important}
 .mc-ib svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1227,7 +1260,7 @@ function raccoonIcon(key){
 }
 
 /* ================= preferences ================= */
-const DEF={theme:'gentoo',color:'theme',c1:'#8f7bd6',c2:'#cbbdff',fx:'blobs',q:2,wob:true,font:'default',cloak:'none',cloakTitle:'',aiModel:'haiku'};
+const DEF={theme:'gentoo',color:'theme',c1:'#8f7bd6',c2:'#cbbdff',fx:'blobs',q:2,wob:true,font:'default',cloak:'none',cloakTitle:'',aiModel:'haiku',miniMode:'regular',miniTone:'light'};
 const FXS=[
   ['blobs','Lava blobs','Glowing metaballs. One follows your cursor, and a click scatters the ones nearby.'],
   ['smoke','Smoke fluid','A real fluid simulation. Drag through it to stir, click for a burst.'],
@@ -2569,7 +2602,9 @@ const MC_ICO={
   plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   send:'<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-  stop:'<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>'
+  stop:'<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>',
+  chev:'<svg class="cv" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>',
+  gear:'<svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>'
 };
 function miniSyncRoot(d){
   const r=document.documentElement,t=d.documentElement;
@@ -2579,9 +2614,18 @@ function mountMini(w,mode,host){
   const d=w.document;
   host.innerHTML=`<div class="mc${mode==='float'?' mc-float':' mc-bgc'}">${mode==='float'?'':'<canvas class="mc-bg"></canvas>'}
     <div class="mc-h"><span class="mc-logo">${mascot(themeKey(),null)}</span>
-      <select class="mc-model" aria-label="Model"></select>
-      <button class="mc-ib" data-a="new" type="button" title="New chat" aria-label="New chat">${MC_ICO.plus}</button>
+      <button class="mc-mb" data-a="model" type="button" aria-haspopup="listbox" aria-label="Choose model"><span class="mc-ml"></span><span class="mc-mn"></span>${MC_ICO.chev}</button>
+      <button class="mc-ib" data-a="cfg" type="button" title="Mini chat settings" aria-label="Mini chat settings" aria-haspopup="menu">${MC_ICO.gear}</button>
       ${mode==='float'?`<button class="mc-ib" data-a="close" type="button" title="Close mini chat" aria-label="Close mini chat">${MC_ICO.x}</button>`:''}
+    </div>
+    <div class="mc-menu mc-mm" hidden role="listbox"></div>
+    <div class="mc-menu mc-cm" hidden role="menu">
+      <button class="mc-mi" data-a="new" type="button" role="menuitem"><span class="mc-mic">${MC_ICO.plus}</span><span>New chat</span></button>
+      <div class="mc-sl">Mode</div>
+      <div class="mc-seg" data-seg="mode"><button data-a="mode" data-v="regular" type="button">Regular</button><button data-a="mode" data-v="stealth" type="button">Stealth</button></div>
+      <div class="mc-stx"><div class="mc-sl">Look</div>
+      <div class="mc-seg" data-seg="tone"><button data-a="tone" data-v="light" type="button">Light</button><button data-a="tone" data-v="dark" type="button">Dark</button></div></div>
+      <p class="mc-hint">Stealth drops the logos, background and colors for a plain look that blends in.</p>
     </div>
     <div class="mc-scroll"><div class="mc-thread"></div></div>
     <div class="mc-note" hidden></div>
@@ -2598,7 +2642,7 @@ function mountMini(w,mode,host){
       <input type="file" accept="image/*" multiple hidden>
     </form></div>`;
   const q=x=>host.querySelector(x);
-  const el={bg:q('.mc-bg'),root:q('.mc'),thread:q('.mc-thread'),scroll:q('.mc-scroll'),note:q('.mc-note'),pend:q('.mc-pend'),input:q('textarea'),model:q('.mc-model'),cap:q('.mc-cap'),stopb:q('[data-a="stopshare"]'),go:q('.mc-go'),file:q('input[type=file]'),form:q('form'),attach:q('[data-a="attach"]')};
+  const el={bg:q('.mc-bg'),root:q('.mc'),thread:q('.mc-thread'),scroll:q('.mc-scroll'),note:q('.mc-note'),pend:q('.mc-pend'),input:q('textarea'),mb:q('.mc-mb'),ml:q('.mc-ml'),mn:q('.mc-mn'),mm:q('.mc-mm'),cm:q('.mc-cm'),cap:q('.mc-cap'),stopb:q('[data-a="stopshare"]'),go:q('.mc-go'),file:q('input[type=file]'),form:q('form'),attach:q('[data-a="attach"]')};
   const size=()=>{el.input.style.height='auto';el.input.style.height=Math.min(el.input.scrollHeight,120)+'px'};
   el.input.addEventListener('input',size);
   el.input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();el.form.requestSubmit()}});
@@ -2607,18 +2651,25 @@ function mountMini(w,mode,host){
   ['dragenter','dragover'].forEach(ev=>el.form.addEventListener(ev,e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();el.form.classList.add('drag')}}));
   ['dragleave','drop'].forEach(ev=>el.form.addEventListener(ev,e=>{if(ev==='drop'){e.preventDefault();if(e.dataTransfer)addFiles(e.dataTransfer.files)}el.form.classList.remove('drag')}));
   el.file.addEventListener('change',()=>{addFiles(el.file.files);el.file.value=''});
-  el.model.addEventListener('change',()=>{prefs.aiModel=el.model.value;save();renderAbout();dd.model.refresh();renderPend()});
   el.pend.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;pend.splice(+b.dataset.i,1);renderPend()});
   el.root.addEventListener('click',e=>{
     const b=e.target.closest('[data-a]');
     if(b){const a=b.dataset.a;
-      if(a==='new')newChat();else if(a==='close')closeMini();else if(a==='attach')el.file.click();
+      const menuA=a==='model'||a==='cfg'||a==='mode'||a==='tone';
+      if(!menuA)closeMiniMenus(el);
+      if(a==='model'){const o=el.mm.hidden;closeMiniMenus(el);el.mm.hidden=!o;el.mb.setAttribute('aria-expanded',String(o))}
+      else if(a==='cfg'){const o=el.cm.hidden;closeMiniMenus(el);el.cm.hidden=!o}
+      else if(a==='pick'){prefs.aiModel=b.dataset.id;save();renderAbout();dd.model.refresh();renderPend();miniSync()}
+      else if(a==='mode'){prefs.miniMode=b.dataset.v;save();miniLook()}
+      else if(a==='tone'){prefs.miniTone=b.dataset.v;save();miniLook()}
+      else if(a==='new')newChat();else if(a==='close')closeMini();else if(a==='attach')el.file.click();
       else if(a==='cap'){scrStream?capture():startShare('mini')}
       else if(a==='stopshare')stopShare();
       else if(a==='copy'){const c=chatCur();const m=c&&c.msgs[+b.dataset.i];if(m)copyText(m.t,b)}
       else if(a==='dl')dlMsg(b.dataset.i,e.target.ownerDocument);
       else if(a==='regen'){const c=chatCur();if(c&&!busy&&c.msgs.length&&c.msgs[c.msgs.length-1].r==='a'){c.msgs.pop();respond(c)}}
       return}
+    if(!e.target.closest('.mc-menu'))closeMiniMenus(el);
     const cp=e.target.closest('.copy');if(cp){copyText(cp.closest('.code').querySelector('code').textContent,cp)}
     const dl=e.target.closest('.dl');if(dl)dlCode(dl);
   });
@@ -2673,12 +2724,23 @@ function closeMini(fromWin){
   aiMiniBtn.classList.remove('on');syncBar();
 }
 addEventListener('pagehide',()=>{if(mw&&mw.mode!=='float'){try{mw.win.close()}catch(e){}}});
+function closeMiniMenus(el){el.mm.hidden=true;el.cm.hidden=true;el.mb.setAttribute('aria-expanded','false')}
+function miniLook(){
+  if(!mw)return;const e=mw.el,st=prefs.miniMode==='stealth',dk=prefs.miniTone==='dark';
+  e.root.classList.toggle('mc-st',st);e.root.classList.toggle('st-d',st&&dk);e.root.classList.toggle('st-l',st&&!dk);
+  e.cm.querySelectorAll('[data-seg=mode] button').forEach(b=>b.classList.toggle('on',b.dataset.v===(st?'stealth':'regular')));
+  e.cm.querySelectorAll('[data-seg=tone] button').forEach(b=>b.classList.toggle('on',b.dataset.v===(dk?'dark':'light')));
+  e.cm.querySelector('.mc-stx').hidden=!st;
+  try{if(mw.mode!=='float')mw.win.document.title=st?(document.title||'Document'):'Lunyx AI';mw.win.document.body.style.background=st?(dk?'#202124':'#fff'):'#0a0a12'}catch(x){}
+}
 function miniNote(msg){
   if(!mw)return;const n=mw.el.note;n.textContent=msg;n.hidden=false;clearTimeout(mnT);mnT=setTimeout(()=>{n.hidden=true},4200);
 }
 function miniSync(){
   if(!mw)return;const e=mw.el;
-  e.model.innerHTML=MODELS.map(m=>`<option value="${esc(m.id)}"${m.id===curModel().id?' selected':''}>${esc(m.name)}</option>`).join('');
+  const cur=curModel();e.mn.textContent=cur.name;e.ml.innerHTML=modelIc(cur);
+  e.mm.innerHTML=MODELS.map(m=>`<button class="mc-mi${m.id===cur.id?' on':''}" data-a="pick" data-id="${esc(m.id)}" type="button" role="option"><span class="mc-mic">${modelIc(m)}</span><span class="mc-mt">${esc(m.name)}<small>${esc(m.prov||'')}</small></span></button>`).join('');
+  miniLook();
   const on=!!scrStream;
   e.cap.classList.toggle('live',on);
   e.cap.innerHTML=on?MC_ICO.cam+'Capture':MC_ICO.scr+'Share a tab';
@@ -2691,7 +2753,6 @@ function miniPend(){
   if(!mw)return;const e=mw.el,vis=curModel().vis;
   e.pend.innerHTML=pend.map((u,i)=>`<span class="pv"><img alt="Attached image ${i+1}" draggable="false" src="${u}"><button type="button" data-i="${i}" aria-label="Remove image">${MC_ICO.x}</button></span>`).join('')
     +(pend.length&&!vis?`<span class="warn">${esc(curModel().name)} can’t see images.</span>`:'');
-  const sel=e.model;if(sel&&sel.value!==curModel().id)sel.value=curModel().id;
 }
 function renderMiniThread(){
   if(!mw)return;const e=mw.el,c=chatCur();
