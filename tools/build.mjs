@@ -7,7 +7,7 @@ const head = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="v
 const html = fs.readFileSync(src, 'utf8');
 const min = await minify(html, {
   collapseWhitespace: true, conservativeCollapse: true, removeComments: true,
-  minifyCSS: {level: 1}, minifyJS: {compress: {passes: 2}, mangle: true, format: {comments: false}}
+  minifyCSS: {level: 2}, minifyJS: {compress: {passes: 3, unsafe_math: false}, mangle: {toplevel: false},  format: {comments: false}}
 });
 fs.writeFileSync(out, head + min);
 console.log(src, html.length, '->', out, (head + min).length);

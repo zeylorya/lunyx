@@ -8,7 +8,8 @@ On Render: it serves the page and forwards AI requests, so the browser never
 Environment variables (all optional):
     PORT           default 8787 (Render sets this for you)
     ALLOW_ORIGINS  comma-separated sites allowed to use this relay from another
-                   address, default https://zeylorya.github.io
+                   address, default https://zeylorya.github.io (pages opened
+                   from a local file are always allowed)
     KEY_CRAX       Crax API key kept on the server. When set, the page's own key is ignored.
     KEY_HMS        100milionseek API key kept on the server, same rule.
     RATE_PER_MIN   AI requests allowed per visitor per minute, default 40
@@ -34,6 +35,8 @@ SERVER_KEYS = {"crax": os.environ.get("KEY_CRAX", "").strip(), "hms": os.environ
 PORT = int(os.environ.get("PORT", "8787"))
 HOST = "0.0.0.0" if (os.environ.get("RENDER") or os.environ.get("HOST_ALL")) else "127.0.0.1"
 ALLOW = {o.strip().rstrip("/") for o in os.environ.get("ALLOW_ORIGINS", "https://zeylorya.github.io").split(",") if o.strip()}
+# "null" is what a browser sends when the page is opened straight from a file, so a downloaded lunyx.html works too.
+ALLOW.add("null")
 RATE = int(os.environ.get("RATE_PER_MIN", "40"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGES = [os.path.join(HERE, "index.html"), os.path.join(HERE, "lunyx.html")]
