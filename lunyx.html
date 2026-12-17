@@ -380,6 +380,11 @@ h1{
 
 .mc{display:flex;flex-direction:column;width:100%;height:100%;min-width:0;min-height:0;background:linear-gradient(180deg,rgba(var(--a1-rgb),.1),transparent 40%),#0a0a12;color:var(--ink);font-family:var(--f-b);font-size:.94rem;line-height:1.5;position:relative;overflow:hidden}
 .mc *{box-sizing:border-box}
+.mc [hidden]{display:none!important}
+.mc-bgc{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(var(--a1-rgb),.1),transparent 40%),rgba(7,7,13,.42)}
+.mc-bg{position:absolute;left:-24px;top:-24px;width:calc(100% + 48px);height:calc(100% + 48px);z-index:0;pointer-events:none;background:#0a0a12;filter:blur(9px)}
+.mc-bgc>:not(.mc-bg){position:relative;z-index:1}
+.mc-float{background:linear-gradient(180deg,rgba(var(--a1-rgb),.1),transparent 40%),rgba(7,7,13,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .mc button,.mc select,.mc textarea{font:inherit;color:inherit}
 .mc button{cursor:pointer;background:none;border:0}
 .mc-h{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);flex:none;min-width:0}
@@ -932,7 +937,7 @@ body.ai-open .shell{opacity:0;pointer-events:none}
         <div class="card">
           <h3>Open in about:blank</h3>
           <p class="hint" style="margin:0 0 12px">Opens Lunyx inside a blank tab, so the address bar shows about:blank instead of this site. The tab uses the disguise you picked above. Allow pop-ups for this site if nothing opens.</p>
-          <div class="row"><button class="btn" id="blankGo">Open in about:blank</button><button class="btn ghost" id="blankAway">Open and leave this tab</button></div>
+          <div class="row"><button class="btn" id="blankGo">Open in about:blank</button></div>
         </div>
         <div class="card">
           <h3>Tab preview</h3>
@@ -1266,7 +1271,7 @@ const dprCap=()=>Math.min(window.devicePixelRatio||1,2);
 const api={
   pal(){const c=cc();return{a1:hex(c.a1),a2:hex(c.a2)}},
   loop(fn){let id=0,alive=true,last=performance.now();const frame=t=>{if(!alive)return;id=requestAnimationFrame(frame);if(document.hidden){last=t;return}const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt,t/1000);
-    };id=requestAnimationFrame(frame);return()=>{alive=false;cancelAnimationFrame(id)}}
+      if(mw&&mw.el.bg&&(++mcN&1))paintMiniBg()};id=requestAnimationFrame(frame);return()=>{alive=false;cancelAnimationFrame(id)}}
 };
 const FX={};
 const mixc=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
@@ -1925,7 +1930,7 @@ $('#swatches').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!
 
 /* ================= settings sync + events ================= */
 
-function openBlank(away){
+function openBlank(){
   let w=null;try{w=window.open('about:blank','_blank')}catch(e){}
   if(!w){toast('Pop-up blocked. Allow pop-ups for this site, then try again.');return}
   try{
@@ -1936,11 +1941,9 @@ function openBlank(away){
     const st=d.createElement('style');st.textContent='html,body{margin:0;height:100%;background:#07070d;overflow:hidden}iframe{border:0;width:100%;height:100%;display:block}';d.head.appendChild(st);
     const f=d.createElement('iframe');f.src=location.href;f.allow='fullscreen;clipboard-write;autoplay;display-capture';d.body.appendChild(f);
     toast('Opened in a new about:blank tab.');
-    if(away)setTimeout(()=>{try{location.replace('https://classroom.google.com/')}catch(e){}},300);
   }catch(e){try{w.close()}catch(_){}toast('This browser would not let Lunyx open that way.')}
 }
-$('#blankGo').addEventListener('click',()=>openBlank(false));
-$('#blankAway').addEventListener('click',()=>openBlank(true));
+$('#blankGo').addEventListener('click',()=>openBlank());
 function syncUI(){
   dd.theme.refresh();dd.fx.refresh();dd.font.refresh();dd.cloak.refresh();
   const f=FXS.find(x=>x[0]===prefs.fx);$('#fxDesc').textContent=f?f[2]:'';
@@ -2550,7 +2553,15 @@ renderPend();
 
 
 /* --- mini chat window: floats over any page (Picture-in-Picture), or a popup, or inside this page --- */
-let mw=null,mpT=0,mnT=0;
+let mw=null,mpT=0,mnT=0,mcN=0;
+function paintMiniBg(){
+  const src=fxRoot.querySelector('canvas'),cv=mw&&mw.el.bg;if(!src||!src.width||!cv)return;
+  const cw=Math.max(2,Math.round(cv.clientWidth/4)),ch=Math.max(2,Math.round(cv.clientHeight/4));
+  if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
+  const sr=src.width/src.height,dr=cw/ch;let sw=src.width,sh=src.height,sx=0,sy=0;
+  if(sr>dr){sw=sh*dr;sx=(src.width-sw)/2}else{sh=sw/dr;sy=(src.height-sh)/2}
+  try{cv.getContext('2d').drawImage(src,sx,sy,sw,sh,0,0,cw,ch)}catch(e){}
+}
 const MC_ICO={
   clip:'<svg viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 01-7-7l8.5-8.5a3.3 3.3 0 014.7 4.7L9.7 17.2a1.7 1.7 0 01-2.4-2.4L15 7"/></svg>',
   scr:'<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg>',
@@ -2566,7 +2577,7 @@ function miniSyncRoot(d){
 }
 function mountMini(w,mode,host){
   const d=w.document;
-  host.innerHTML=`<div class="mc${mode==='float'?' mc-float':''}">
+  host.innerHTML=`<div class="mc${mode==='float'?' mc-float':' mc-bgc'}">${mode==='float'?'':'<canvas class="mc-bg"></canvas>'}
     <div class="mc-h"><span class="mc-logo">${mascot(themeKey(),null)}</span>
       <select class="mc-model" aria-label="Model"></select>
       <button class="mc-ib" data-a="new" type="button" title="New chat" aria-label="New chat">${MC_ICO.plus}</button>
@@ -2587,7 +2598,7 @@ function mountMini(w,mode,host){
       <input type="file" accept="image/*" multiple hidden>
     </form></div>`;
   const q=x=>host.querySelector(x);
-  const el={root:q('.mc'),thread:q('.mc-thread'),scroll:q('.mc-scroll'),note:q('.mc-note'),pend:q('.mc-pend'),input:q('textarea'),model:q('.mc-model'),cap:q('.mc-cap'),stopb:q('[data-a="stopshare"]'),go:q('.mc-go'),file:q('input[type=file]'),form:q('form'),attach:q('[data-a="attach"]')};
+  const el={bg:q('.mc-bg'),root:q('.mc'),thread:q('.mc-thread'),scroll:q('.mc-scroll'),note:q('.mc-note'),pend:q('.mc-pend'),input:q('textarea'),model:q('.mc-model'),cap:q('.mc-cap'),stopb:q('[data-a="stopshare"]'),go:q('.mc-go'),file:q('input[type=file]'),form:q('form'),attach:q('[data-a="attach"]')};
   const size=()=>{el.input.style.height='auto';el.input.style.height=Math.min(el.input.scrollHeight,120)+'px'};
   el.input.addEventListener('input',size);
   el.input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();el.form.requestSubmit()}});
