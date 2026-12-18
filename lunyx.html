@@ -2084,6 +2084,9 @@ const PROV={
 const RELAY_DEFAULT='https://raccoon-0pp2.onrender.com';
 const RELAY=(()=>{let u='';try{u=localStorage.getItem('raccoon.relay')||''}catch(e){}u=(u||RELAY_DEFAULT).trim().replace(/\/+$/,'');
   if(/^https?:\/\//.test(u))return u;return LOCAL||/\.onrender\.com$/.test(location.hostname)?location.origin:''})();
+/* the free host sleeps when idle; a tiny ping on load and on opening the AI wakes it early */
+let wakeT=0;function wakeRelay(){if(!RELAY||RELAY===location.origin||Date.now()-wakeT<240000||navigator.onLine===false)return;wakeT=Date.now();try{fetch(RELAY+'/healthz',{mode:'no-cors',cache:'no-store',keepalive:true}).catch(()=>{})}catch(e){}}
+setTimeout(wakeRelay,1500);
 const baseFor=n=>RELAY?`${RELAY}/p/${n}/v1`:PROV[n].base;
 const apiKey=n=>{
   const b64=PROV[n]&&PROV[n].key;if(!b64)return '';
@@ -2770,6 +2773,7 @@ function miniPaintLast(msg){
 
 /* --- open / close --- */
 function openAI(from){
+  wakeRelay();
   aiOpener=from||null;
   ai.classList.add('open');ai.setAttribute('aria-hidden','false');try{shell.inert=true}catch(e){}
   document.body.classList.add('ai-open');
