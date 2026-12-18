@@ -395,7 +395,7 @@ h1{
 .mc-mb:hover{border-color:rgba(var(--a1-rgb),.7)!important}
 .mc-ml{display:grid;place-items:center;width:22px;height:22px;flex:none}.mc-ml .m-ic{width:22px;height:22px;border-radius:7px}.mc-ml .m-ic.logo img{width:20px;height:20px;display:block}
 .mc-mn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem}
-.mc-mb .chv{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.mc-mb .mcc{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
 .mc-menu{position:absolute;z-index:5;top:50px;left:10px;right:10px;padding:6px;border-radius:14px;background:rgba(14,14,24,.97);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:2px;max-height:calc(100% - 64px);overflow:auto}
 .mc-menu[hidden]{display:none}
 .mc-cm{left:auto;width:min(240px,calc(100% - 20px))}
@@ -414,8 +414,8 @@ h1{
 .mc.mc-st{--a1:#5f6368;--a1-rgb:95,99,104;--on-a:#fff;background:var(--st-bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0}
 .mc.st-l{--st-bg:#fff;--ink:#202124;--ink-2:#5f6368;--ink-3:#80868b;--line:#dadce0;--glass:#f1f3f4;color-scheme:light}
 .mc.st-d{--st-bg:#202124;--ink:#e8eaed;--ink-2:#bdc1c6;--ink-3:#9aa0a6;--line:#3c4043;--glass:#2d2e31;color-scheme:dark}
-.mc-st .mc-bg,.mc-st .mc-logo,.mc-st .mc-empty .big,.mc-st .ai-av,.mc-st .mc-ml,.mc-st .mc-mic .m-ic{display:none}
-.mc-st .mc-mic{display:none}.mc-st .mc-mt small{display:none}
+.mc-st .mc-bg,.mc-st .mc-logo,.mc-st .mc-empty .big{display:none}
+.mc-st .mc-mt small{display:none}
 .mc-st .mc-ib,.mc-st .mc-mb,.mc-st .mc-comp,.mc-st .mc-seg{background:var(--glass)!important}
 .mc-st .mc-menu{background:var(--st-bg);box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .mc-st .mc-mi:hover,.mc-st .mc-mi.on{background:var(--glass)}
@@ -423,7 +423,8 @@ h1{
 .mc-st .bub{background:var(--glass);border-color:var(--line);color:var(--ink)}
 .mc-st .msg.u .bub{background:var(--line)}
 .mc-st .mc-go{background:var(--a1)!important;color:#fff!important}
-.mc-st.st-l .mc-ib svg,.mc-st.st-l .mc-mb .chv{opacity:.75}
+.mc-st.st-l .wl img{filter:invert(1)}
+.mc-st.st-l .mc-ib svg,.mc-st.st-l .mc-mb .mcc{opacity:.75}
 .mc-st.mc-float{border-radius:12px}
 .mc-ib{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;border:1px solid var(--line)!important;background:rgba(255,255,255,.05)!important}
 .mc-ib:hover{border-color:rgba(var(--a1-rgb),.7)!important}
@@ -2104,7 +2105,7 @@ const GLYPH={
   leaf:'<path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l7-7"/>',
   spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'
 };
-const modelIc=m=>m.logo&&LOGOS[m.logo]?`<span class="m-ic logo"><img alt="" src="${svgUrl(LOGOS[m.logo])}"></span>`:`<span class="m-ic"><svg viewBox="0 0 24 24">${GLYPH[m.glyph]||GLYPH.orb}</svg></span>`;
+const modelIc=m=>m.logo&&LOGOS[m.logo]?`<span class="m-ic logo${m.logo==='openai'?' wl':''}"><img alt="" src="${svgUrl(LOGOS[m.logo])}"></span>`:`<span class="m-ic"><svg viewBox="0 0 24 24">${GLYPH[m.glyph]||GLYPH.orb}</svg></span>`;
 const curModel=()=>MODELS.find(m=>m.id===prefs.aiModel)||MODELS[0];
 
 const ai=$('#ai'),aiThread=$('#aiThread'),aiScroll=$('#aiScroll'),aiIn=$('#aiIn'),aiSend=$('#aiSend');
@@ -2603,7 +2604,7 @@ const MC_ICO={
   x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   send:'<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   stop:'<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>',
-  chev:'<svg class="cv" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>',
+  chev:'<svg class="mcc" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>',
   gear:'<svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>'
 };
 function miniSyncRoot(d){
@@ -2625,7 +2626,7 @@ function mountMini(w,mode,host){
       <div class="mc-seg" data-seg="mode"><button data-a="mode" data-v="regular" type="button">Regular</button><button data-a="mode" data-v="stealth" type="button">Stealth</button></div>
       <div class="mc-stx"><div class="mc-sl">Look</div>
       <div class="mc-seg" data-seg="tone"><button data-a="tone" data-v="light" type="button">Light</button><button data-a="tone" data-v="dark" type="button">Dark</button></div></div>
-      <p class="mc-hint">Stealth drops the logos, background and colors for a plain look that blends in.</p>
+      <p class="mc-hint">Stealth drops the penguin, background and colors for a plain look that blends in. Model logos stay.</p>
     </div>
     <div class="mc-scroll"><div class="mc-thread"></div></div>
     <div class="mc-note" hidden></div>
