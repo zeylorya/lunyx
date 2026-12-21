@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: lunyx
+    name: selyra
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt

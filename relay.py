@@ -35,11 +35,11 @@ SERVER_KEYS = {"crax": os.environ.get("KEY_CRAX", "").strip(), "hms": os.environ
 PORT = int(os.environ.get("PORT", "8787"))
 HOST = "0.0.0.0" if (os.environ.get("RENDER") or os.environ.get("HOST_ALL")) else "127.0.0.1"
 ALLOW = {o.strip().rstrip("/") for o in os.environ.get("ALLOW_ORIGINS", "https://zeylorya.github.io").split(",") if o.strip()}
-# "null" is what a browser sends when the page is opened straight from a file, so a downloaded lunyx.html works too.
+# "null" is what a browser sends when the page is opened straight from a file, so a downloaded selyra.html works too.
 ALLOW.add("null")
 RATE = int(os.environ.get("RATE_PER_MIN", "40"))
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGES = [os.path.join(HERE, "index.html"), os.path.join(HERE, "lunyx.html")]
+PAGES = [os.path.join(HERE, "index.html"), os.path.join(HERE, "selyra.html")]
 ROUTE = re.compile(r"^/p/(crax|hms)(/v1/(?:chat/completions|models))$")
 LRC = re.compile(r"^/lrc(/api/(?:get|search))$")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
@@ -134,7 +134,7 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-        return self._send(404, b"index.html or lunyx.html must be in the same folder as relay.py")
+        return self._send(404, b"index.html or selyra.html must be in the same folder as relay.py")
 
     def do_OPTIONS(self):
         if not self._origin_ok():
@@ -151,7 +151,7 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path == "/healthz":
             return self._send(200, b"ok")
-        if path in ("/", "/index.html", "/lunyx.html"):
+        if path in ("/", "/index.html", "/selyra.html"):
             return self._page()
         l = LRC.match(path)
         if l:
@@ -230,7 +230,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     if not any(os.path.exists(p) for p in PAGES):
-        print("Put lunyx.html (or index.html) in the same folder as relay.py:", HERE)
+        print("Put selyra.html (or index.html) in the same folder as relay.py:", HERE)
     shown = "127.0.0.1" if HOST == "127.0.0.1" else "0.0.0.0"
     print("Lunyx is running at http://%s:%d  (Ctrl+C to stop)" % (shown, PORT))
     ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()

@@ -1,6 +1,6 @@
-# Lunyx
+# Selyra
 
-A dark glass start page and app hub in one HTML file (`lunyx.html`).
+A flat, wallpaper-based start page and app hub in one HTML file (`selyra.html`).
 
 ## Run it on Render (page and AI chat together)
 1. On render.com choose **New > Blueprint** (or **New > Web Service**) and pick this repo.
@@ -11,13 +11,13 @@ A dark glass start page and app hub in one HTML file (`lunyx.html`).
 The free plan sleeps after about 15 minutes idle, so the first request afterwards takes up to a minute.
 
 ## GitHub Pages page + Render relay
-Pages only serves the page. To get the AI chat on the Pages copy, put your Render address in `RELAY_DEFAULT` near the top of the AI code in `lunyx.html` (for example `https://your-service.onrender.com`), rebuild `index.html` (see below) and push. Make sure `ALLOW_ORIGINS` on Render includes your Pages address.
+Pages only serves the page. To get the AI chat on the Pages copy, put your Render address in `RELAY_DEFAULT` near the top of the AI code in `selyra.html` (for example `https://your-service.onrender.com`), rebuild `index.html` (see below) and push. Make sure `ALLOW_ORIGINS` on Render includes your Pages address.
 
 ## Run it locally
-Put `lunyx.html` and `relay.py` in one folder, run `python relay.py`, open http://127.0.0.1:8787
+Put `selyra.html` and `relay.py` in one folder, run `python relay.py`, open http://127.0.0.1:8787
 
 ## Updating index.html
-`index.html` is `lunyx.html` with these lines in front (doctype and meta so static hosts render it correctly):
+`index.html` is `selyra.html` with these lines in front (doctype and meta so static hosts render it correctly):
 
     <!doctype html>
     <html lang="en">
@@ -28,9 +28,9 @@ Put `lunyx.html` and `relay.py` in one folder, run `python relay.py`, open http:
 
 ## Files
 
-- `lunyx.html` is the readable source. Edit this one.
+- `selyra.html` is the readable source. Edit this one.
 - `index.html` is the same page minified. GitHub Pages and the relay serve this one.
-- To rebuild `index.html` after editing: `npm i html-minifier-terser` then `node tools/build.mjs lunyx.html index.html`.
+- To rebuild `index.html` after editing: `npm i html-minifier-terser` then `node tools/build.mjs selyra.html index.html`.
 - `relay.py` serves the page gzip-compressed and cached, so it loads about three times smaller over the wire.
 
 ## Themes
